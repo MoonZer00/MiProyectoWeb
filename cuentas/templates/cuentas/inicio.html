@@ -1,0 +1,39 @@
+{% extends 'cuentas/base.html' %}
+
+{% block title %}Inicio - NandoPagina{% endblock %}
+
+{% block content %}
+    <h1>Bienvenido a NandoPagina</h1>
+
+    {% if user.is_authenticated %}
+        <p>Hola <strong>{{ user.username }}</strong>, has iniciado sesión.</p>
+
+        {% if user.is_superuser %}
+            <p style="color: #ff4d4d; font-weight: bold; font-size: 1.2rem;">
+                Rol: ADMINISTRADOR (Tienes acceso total)
+            </p>
+        {% elif user.is_staff %}
+            <p style="color: #4da3ff; font-weight: bold; font-size: 1.2rem;">
+                Rol: GESTOR (Puedes editar contenido)
+            </p>
+        {% else %}
+            <p style="color: #4dff88; font-weight: bold; font-size: 1.2rem;">
+                Rol: USUARIO (Vista de cliente)
+            </p>
+        {% endif %}
+
+        <form action="{% url 'logout' %}" method="post" style="margin-top: 20px;">
+            {% csrf_token %}
+            <button type="submit" style="background: #ff4d4d; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                Cerrar Sesión
+            </button>
+        </form>
+
+    {% else %}
+        <p>Rol: VISITANTE</p>
+        <p>No has iniciado sesión todavía.</p>
+        <a href="/login/" style="color: #4da3ff; text-decoration: none; border-bottom: 1px solid;">
+            Inicia sesión aquí
+        </a>
+    {% endif %}
+{% endblock %}
